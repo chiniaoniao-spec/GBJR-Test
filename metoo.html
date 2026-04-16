@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GBJR测试 | 广播剧人听剧偏爱鉴定</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e6 0%, #f0e7da 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            color: #2c2418;
+            padding: 2rem 1.5rem;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(255, 255, 245, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s ease;
+        }
+
+        /* 头部 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #e7cfb5;
+            padding-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #b45f2b, #e09d5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 0.95rem;
+            color: #9b7b5c;
+            background: #fff3e6;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .dimension-badge {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0 0.5rem;
+            font-size: 0.75rem;
+            color: #aa7a4a;
+            font-weight: 500;
+        }
+        .dimension-badge span {
+            background: #f7ecdf;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+        }
+
+        /* 开始页面样式 */
+        .start-screen {
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+        .start-card {
+            background: #fffbf4;
+            border-radius: 2.5rem;
+            padding: 2rem 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        .feature-item {
+            background: #f7ede2;
+            border-radius: 2rem;
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            color: #b45a2e;
+            font-size: 1rem;
+        }
+        .big-start-btn {
+            background: #d9985b;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 3rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+        .big-start-btn:hover {
+            background: #c28248;
+            transform: scale(0.97);
+        }
+
+        /* 进度条 */
+        .progress-area {
+            margin-bottom: 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #b27a48;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            background-color: #eedbcb;
+            border-radius: 40px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #e0a46b;
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.25s ease;
+        }
+
+        /* 卡片 & 问题区域 */
+        .question-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #fff3e6;
+            margin-bottom: 1.8rem;
+        }
+
+        .q-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            line-height: 1.3;
+            color: #442f1a;
+            border-left: 5px solid #e0a46b;
+            padding-left: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .option-item {
+            background: #fefaf5;
+            border-radius: 2rem;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #f0e0d0;
+        }
+
+        .option-item:hover {
+            background: #fff3e9;
+            border-color: #e0a46b;
+            transform: translateX(5px);
+        }
+
+        .option-radio {
+            accent-color: #d98841;
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+
+        .option-label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #382a1c;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* 导航按钮 */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: #e9daca;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4f371f;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        button.primary {
+            background: #d9985b;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        button.primary:hover {
+            background: #c28248;
+            transform: scale(0.97);
+        }
+
+        button:hover:not(.primary) {
+            background: #dac2ab;
+        }
+
+        /* 结果区域 */
+        .result-container {
+            background: #fffaf2;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            border: 1px solid #f0dfce;
+        }
+
+        .personality-title {
+            background: #e2cbb0;
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #3d2a17;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .result-type {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #a5632e, #e2a16a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+        }
+
+        .result-desc {
+            margin: 1rem 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #594d3b;
+        }
+
+        .result-dimension {
+            background: #f2e7db;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .dimension-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #ddcdba;
+            font-size: 1rem;
+        }
+
+        .dimension-label {
+            font-weight: 600;
+            color: #7b562e;
+        }
+        .tag {
+            font-weight: 700;
+            color: #bb7a45;
+        }
+
+        .reset-btn {
+            margin-top: 1.2rem;
+            background: #ecdbba;
+            color: #624e34;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            color: #b7956e;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .q-text {
+                font-size: 1.3rem;
+            }
+            .option-label {
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .personality-title {
+                font-size: 1.3rem;
+            }
+            .feature-item {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="hero">
+        <h1>🎧 GBJR 测试</h1>
+        <div class="sub">广播剧人 · 听剧偏爱鉴定</div>
+        <div class="dimension-badge">
+            <span>👥 人设取向</span>
+            <span>🎭 风格取向</span>
+            <span>💰 氪金取向</span>
+            <span>🎬 结局取向</span>
+        </div>
+    </div>
+
+    <!-- 动态内容区域: 开始页面 / 题目页面 / 结果页面 -->
+    <div id="quizPanel">
+        <!-- 开始页面 -->
+        <div v-if="showStart" class="start-screen">
+            <div class="start-card">
+                <div style="font-size:1.4rem; font-weight:600; margin-bottom:1rem;">🎙️ 测出你的听剧DNA 🎙️</div>
+                <div class="feature-grid">
+                    <div class="feature-item">📋 16道趣味题</div>
+                    <div class="feature-item">🎭 四个核心维度</div>
+                    <div class="feature-item">🌈 16种人格可能</div>
+                    <div class="feature-item">⏱️ 30秒解锁偏好</div>
+                </div>
+                <div style="font-size:0.95rem; color:#8f6946; margin:1rem 0;">
+                    人设取向 · 风格取向 · 氪金取向 · 结局取向
+                </div>
+                <button class="big-start-btn" @click="startTest">✨ 开始测试 ✨</button>
+            </div>
+        </div>
+
+        <!-- 进度条 + 题目区域 -->
+        <template v-else-if="!isFinished">
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span>📻 探索你的广播剧人格</span>
+                    <span>{{ currentIndex + 1 }} / {{ totalQuestions }}</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-fill" :style="{width: progressPercent + '%'}"></div></div>
+            </div>
+            <div class="question-card">
+                <div class="q-text">{{ currentQuestion.text }}</div>
+                <div class="options">
+                    <div v-for="(opt, idx) in currentQuestion.options" :key="idx" class="option-item" @click="selectOption(opt.value)">
+                        <input type="radio" :name="'q'+currentIndex" :id="'opt'+idx" :value="opt.value" v-model="answers[currentIndex]" class="option-radio">
+                        <label :for="'opt'+idx" class="option-label">{{ opt.label }}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button @click="prevQuestion" :disabled="currentIndex === 0" style="opacity:0.7;">◀ 上一题</button>
+                <button v-if="currentIndex < totalQuestions-1" class="primary" @click="nextQuestion">下一题 ▶</button>
+                <button v-if="currentIndex === totalQuestions-1" class="primary" @click="submitTest">✨ 解锁我的听剧人格 ✨</button>
+            </div>
+        </template>
+
+        <!-- 结果区域（不显示选项，只显示结果值） -->
+        <div v-else class="result-container">
+            <div class="personality-title">{{ personalityShortName }}</div>
+            <div class="result-type">{{ resultTypeName }}</div>
+            <div class="result-desc">{{ resultDescription }}</div>
+            <div class="result-dimension">
+                <div class="dimension-item"><span class="dimension-label">👥 人设取向</span><span class="tag">{{ dimensionScores.topic }}</span></div>
+                <div class="dimension-item"><span class="dimension-label">🎭 风格取向</span><span class="tag">{{ dimensionScores.style }}</span></div>
+                <div class="dimension-item"><span class="dimension-label">💰 氪金取向</span><span class="tag">{{ dimensionScores.buy }}</span></div>
+                <div class="dimension-item"><span class="dimension-label">🎬 结局取向</span><span class="tag">{{ dimensionScores.end }}</span></div>
+            </div>
+            <div style="font-size:0.85rem; background:#f7efe5; border-radius:2rem; padding:12px; margin-top:12px;">
+                💡 {{ resultAdvice }}
+            </div>
+            <button class="reset-btn" @click="resetToStart">🔄 重新测试</button>
+        </div>
+    </div>
+    <footer>弥兔文化致敬作品，仅供娱乐</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+<script>
+    // 全新趣味题库 - 四个维度各4题，生动场景
+    // 维度0: 人设取向（大胆野性 / 清纯青涩）
+    // 维度1: 风格取向（沙雕轻松 / 文艺抒情）
+    // 维度2: 氪金取向（配音至上 / 后期至上）
+    // 维度3: 结局取向（HE / BE）
+    const QUESTIONS = [
+        // 人设取向 4题
+        { text: "深夜打开广播剧，哪种开场最让你心跳加速？", options: [
+            { label: "🔥 西装裤皮带解开的声音 ，暧昧的喘息", value: "Wild" },
+            { label: "🍃 樱花树下少年递来情书，风吹动书页", value: "Pure" },
+            { label: "🎭 都很有感觉，看当天心情", value: "Neutral" }
+        ], dimension: 0, weight: { Wild: 2, Pure: 0, Neutral: 1 } },
+        { text: "主角人设标签，你更容易被哪个吸引？", options: [
+            { label: "🐺 痞帅特种兵 / 危险反派", value: "Wild" },
+            { label: "🦋 温柔学长 / 白衬衫少年", value: "Pure" },
+            { label: "✨ 只要魅力够，不限类型", value: "Neutral" }
+        ], dimension: 0, weight: { Wild: 2, Pure: 0, Neutral: 1 } },
+        { text: "如果剧中有一场“雨夜对峙”，你希望氛围是？", options: [
+            { label: "⚡ 张力拉满，衣服湿透，眼神侵略", value: "Wild" },
+            { label: "🌧️ 含蓄忧伤，伞下欲言又止", value: "Pure" },
+            { label: "🌸 都行，情绪到位最重要", value: "Neutral" }
+        ], dimension: 0, weight: { Wild: 2, Pure: 0, Neutral: 1 } },
+        { text: "关于吻戏，你的理想处理是？", options: [
+            { label: "💋 野性啃咬，粗喘好评", value: "Wild" },
+            { label: "🍬 蜻蜓点水，耳尖泛红", value: "Pure" },
+            { label: "🎀 根据剧情来，自然就甜", value: "Neutral" }
+        ], dimension: 0, weight: { Wild: 2, Pure: 0, Neutral: 1 } },
+        
+        // 风格取向 4题
+        { text: "听剧时你最想收获的情绪是？", options: [
+            { label: "🤣 爆笑捶床，嘴角疯狂上扬", value: "Fun" },
+            { label: "🍂 文艺酸涩，像读一首散文诗", value: "Lyric" },
+            { label: "🎈 轻松为主，偶尔走心就好", value: "Neutral" }
+        ], dimension: 1, weight: { Fun: 2, Lyric: 0, Neutral: 1 } },
+        { text: "假如你喜欢的CV配了一段“魔性方言”，你会？", options: [
+            { label: "😂 笑死，立刻安利给所有人", value: "Fun" },
+            { label: "📖 更喜欢他正经的角色腔调", value: "Lyric" },
+            { label: "🍿 都挺好，演技好就行", value: "Neutral" }
+        ], dimension: 1, weight: { Fun: 2, Lyric: 0, Neutral: 1 } },
+        { text: "下面哪句台词更让你想收藏？", options: [
+            { label: "🎉 “初次见面，以后我就是你爹”", value: "Fun" },
+            { label: "🌙 “我给你一个从未有过信仰的人的全部忠诚”", value: "Lyric" },
+            { label: "🌟 只要能打动我的都可", value: "Neutral" }
+        ], dimension: 1, weight: { Fun: 2, Lyric: 0, Neutral: 1 } },
+        { text: "睡前听剧，你更倾向哪种？", options: [
+            { label: "🍭 沙雕小甜饼，笑着入睡", value: "Fun" },
+            { label: "🎻 文艺氛围剧，伴着配乐入梦", value: "Lyric" },
+            { label: "🕯️ 都可以，看缘分", value: "Neutral" }
+        ], dimension: 1, weight: { Fun: 2, Lyric: 0, Neutral: 1 } },
+        
+        // 氪金取向 4题
+        { text: "如果一部剧预告片只有30秒，什么会让你立刻氪金？", options: [
+            { label: "🎙️ 主役老师一句台词直接封神", value: "Voice" },
+            { label: "🎛️ 音效+配乐震撼得像电影", value: "Post" },
+            { label: "🏆 两者都顶级才会买", value: "Neutral" }
+        ], dimension: 2, weight: { Voice: 2, Post: 0, Neutral: 1 } },
+        { text: "朋友强烈安利一部剧，你第一句会问？", options: [
+            { label: "🗣️ “CV是谁？是不是我墙头？”", value: "Voice" },
+            { label: "🎶 “哪个工作室做？后期和配乐绝不绝？”", value: "Post" },
+            { label: "💎 “剧情和制作整体如何？”", value: "Neutral" }
+        ], dimension: 2, weight: { Voice: 2, Post: 0, Neutral: 1 } },
+        { text: "氪金后发现配音完美但后期很烂，你会？", options: [
+            { label: "🎤 为了配音老师我可以忽略后期", value: "Voice" },
+            { label: "🔊 很生气，后期不好影响沉浸感", value: "Post" },
+            { label: "⚖️ 看情况，如果剧情好就原谅", value: "Neutral" }
+        ], dimension: 2, weight: { Voice: 2, Post: 0, Neutral: 1 } },
+        { text: "你认为广播剧的“灵魂”更在于？", options: [
+            { label: "🎙️ 声音表演的感染力", value: "Voice" },
+            { label: "🌊 后期构建的听觉世界", value: "Post" },
+            { label: "🌀 两者相辅相成", value: "Neutral" }
+        ], dimension: 2, weight: { Voice: 2, Post: 0, Neutral: 1 } },
+        
+        // 结局取向 4题
+        { text: "听完大结局那个夜晚，你的状态通常是？", options: [
+            { label: "🌈 好耶！是甜甜HE，安心睡个好觉", value: "HE" },
+            { label: "🌧️ 刺激！BE虐到失眠，反复重听结局", value: "BE" },
+            { label: "📖 结局怎样都好，我熬我的夜", value: "Neutral" }
+        ], dimension: 3, weight: { HE: 2, BE: 0, Neutral: 1 } },
+        { text: "本来是开放性结局，结果制作组说“会做两个结局”，你更期待？", options: [
+            { label: "💖 先听HE，圆满最重要", value: "HE" },
+            { label: "🖤 只认BE，破碎美学才是真", value: "BE" },
+            { label: "🎭 爽听两个结局", value: "Neutral" }
+        ], dimension: 3, weight: { HE: 2, BE: 0, Neutral: 1 } },
+        { text: "听到“此去经年，再无归期”，你的第一反应？", options: [
+            { label: "💔 不要啊！快给我改写HE", value: "HE" },
+            { label: "✨ 太绝了，BE的后劲绝美", value: "BE" },
+            { label: "🍂 只要故事流畅，虐也接受", value: "Neutral" }
+        ], dimension: 3, weight: { HE: 2, BE: 0, Neutral: 1 } },
+        { text: "如果一部剧口碑很好但是BE，你会？", options: [
+            { label: "🙅 绕道走，不吃玻璃渣", value: "HE" },
+            { label: "❤️‍🔥 马上冲，BE爱好者狂喜", value: "BE" },
+            { label: "🧘 先看剧透，能承受就听", value: "Neutral" }
+        ], dimension: 3, weight: { HE: 2, BE: 0, Neutral: 1 } }
+    ];
+    
+    const totalQ = QUESTIONS.length;
+    
+    new Vue({
+        el: '#app',
+        data: {
+            showStart: true,
+            answers: Array(totalQ).fill(null),
+            currentIndex: 0,
+            isFinished: false,
+            resultTypeName: '',
+            personalityShortName: '',
+            resultDescription: '',
+            dimensionScores: {
+                topic: '',
+                style: '',
+                buy: '',
+                end: ''
+            },
+            resultAdvice: ''
+        },
+        computed: {
+            totalQuestions() {
+                return totalQ;
+            },
+            currentQuestion() {
+                return QUESTIONS[this.currentIndex];
+            },
+            progressPercent() {
+                let answeredCount = this.answers.filter(a => a !== null).length;
+                return (answeredCount / totalQ) * 100;
+            }
+        },
+        methods: {
+            startTest() {
+                this.showStart = false;
+                this.isFinished = false;
+                this.answers = Array(totalQ).fill(null);
+                this.currentIndex = 0;
+            },
+            selectOption(val) {
+                this.$set(this.answers, this.currentIndex, val);
+            },
+            nextQuestion() {
+                if (this.answers[this.currentIndex] === null) {
+                    alert("请选择一个选项继续哦～ 🎧 让耳朵做主");
+                    return;
+                }
+                if (this.currentIndex < totalQ - 1) {
+                    this.currentIndex++;
+                }
+            },
+            prevQuestion() {
+                if (this.currentIndex > 0) {
+                    this.currentIndex--;
+                }
+            },
+            submitTest() {
+                if (this.answers.some(a => a === null)) {
+                    alert("还差几道题～ 完成16题才能解锁你的广播剧人格！🎙️");
+                    return;
+                }
+                let dimScores = {0:0, 1:0, 2:0, 3:0};
+                for (let i=0; i<totalQ; i++) {
+                    const q = QUESTIONS[i];
+                    const selected = this.answers[i];
+                    const dim = q.dimension;
+                    let score = 0;
+                    if (selected === 'Wild' || selected === 'Fun' || selected === 'Voice' || selected === 'HE') {
+                        let w = q.weight[selected];
+                        score = (w !== undefined) ? w : 2;
+                    } else if (selected === 'Pure' || selected === 'Lyric' || selected === 'Post' || selected === 'BE') {
+                        let w = q.weight[selected];
+                        if (w === 0) score = -2;
+                        else if (w === 1) score = 0;
+                        else score = -2;
+                    } else {
+                        score = 0;
+                    }
+                    dimScores[dim] += score;
+                }
+                // 维度文字（纯中文结果）
+                let topicText = dimScores[0] > 0 ? "大胆野性" : (dimScores[0] < 0 ? "清纯青涩" : "双面魅力·野性与青涩交织");
+                let styleText = dimScores[1] > 0 ? "沙雕轻松·快乐喷泉" : (dimScores[1] < 0 ? "文艺抒情·氛围美学" : "沙雕文艺两相宜");
+                let buyText = dimScores[2] > 0 ? "配音至上·声控本命" : (dimScores[2] < 0 ? "后期至上·沉浸玩家" : "配音后期双厨狂喜");
+                let endText = dimScores[3] > 0 ? "HE战士·甜饼守护者" : (dimScores[3] < 0 ? "BE美学信徒·意难平专家" : "结局杂食家·逻辑至上");
+                
+                this.dimensionScores = { topic: topicText, style: styleText, buy: buyText, end: endText };
+                
+                // 人格短名 (不超过6字)
+                let short = "";
+                let fullType = "";
+                if (dimScores[0] > 0 && dimScores[1] > 0 && dimScores[2] > 0 && dimScores[3] > 0) {
+                    short = "野性甜心"; fullType = "野性·沙雕·配音·HE战士";
+                } else if (dimScores[0] < 0 && dimScores[1] < 0 && dimScores[2] < 0 && dimScores[3] < 0) {
+                    short = "纯情诗人"; fullType = "清纯·文艺·后期·BE信徒";
+                } else if (dimScores[0] > 0 && dimScores[1] < 0 && dimScores[2] > 0 && dimScores[3] < 0) {
+                    short = "野性独狼"; fullType = "野性·文艺·配音·BE美学";
+                } else if (dimScores[0] < 0 && dimScores[1] > 0 && dimScores[2] < 0 && dimScores[3] > 0) {
+                    short = "青涩糖豆"; fullType = "清纯·沙雕·后期·HE甜饼";
+                } else if (dimScores[0] > 0 && dimScores[1] > 0 && dimScores[2] < 0 && dimScores[3] < 0) {
+                    short = "野性浪漫"; fullType = "野性·沙雕·后期·BE浪漫";
+                } else if (dimScores[0] < 0 && dimScores[1] < 0 && dimScores[2] > 0 && dimScores[3] > 0) {
+                    short = "纯爱战士"; fullType = "清纯·文艺·配音·HE战士";
+                } else {
+                    short = "追光者"; fullType = "多元融合听剧人";
+                }
+                if (dimScores[0] === 0 && dimScores[1] === 0 && dimScores[2] === 0 && dimScores[3] === 0) short = "六边形战士";
+                this.personalityShortName = short;
+                this.resultTypeName = fullType + " · GBJR";
+                
+                let descMap = `你的听剧DNA: ${topicText}，${styleText}，${buyText}，${endText}。`;
+                if (short === "野性甜心") descMap += "外表甜妹内心狂野，喜欢张力十足的沙雕甜饼，配音老师是你的神，必须HE！";
+                else if (short === "纯情诗人") descMap += "文艺纯爱战士，注重氛围与后期，悲剧美学让你上瘾，小众品味艺术家。";
+                else if (short === "野性独狼") descMap += "偏爱野性题材+文艺抒情，配音控且沉迷BE后劲，孤独而高级的听剧品味。";
+                else if (short === "青涩糖豆") descMap += "校园纯爱爱好者，后期质感和HE是你的安全区，笑声治愈一切。";
+                else if (short === "野性浪漫") descMap += "野性沙雕混合后期BE，你的喜好独特又迷人，不走寻常路。";
+                else if (short === "纯爱战士") descMap += "清纯文艺+配音HE，极致浪漫主义者，声音至上圆满结局。";
+                else descMap += "你兼容多种风格，是广播剧界的鉴赏大师，每种类型都能get到魅力。";
+                this.resultDescription = descMap;
+                
+                let advicePart = "";
+                if (dimScores[2] > 0) advicePart = "💰 氪金优先追配音阵容，本命CV值得all in！";
+                else if (dimScores[2] < 0) advicePart = "🎧 关注后期工作室，沉浸式体验入股不亏。";
+                else advicePart = "🎯 综合口碑评分更靠谱，好制作不会辜负你。";
+                if (dimScores[3] > 0) advicePart += " 甜饼爱好者请收藏HE标签～❤️";
+                else if (dimScores[3] < 0) advicePart += " 准备好纸巾，BE美学永流传🖤";
+                else advicePart += " 无论结局如何，好故事都值得鼓掌✨";
+                this.resultAdvice = advicePart;
+                
+                this.isFinished = true;
+            },
+            resetToStart() {
+                this.showStart = true;
+                this.isFinished = false;
+                this.answers = Array(totalQ).fill(null);
+                this.currentIndex = 0;
+                this.resultTypeName = '';
+                this.personalityShortName = '';
+                this.resultDescription = '';
+                this.dimensionScores = { topic: '', style: '', buy: '', end: '' };
+                this.resultAdvice = '';
+            }
+        }
+    });
+</script>
+</body>
+</html>
