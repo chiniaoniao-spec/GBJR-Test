@@ -369,8 +369,8 @@
                 <div class="feature-grid">
                     <div class="feature-item">📋 16道趣味题</div>
                     <div class="feature-item">🎭 四个核心维度</div>
-                    <div class="feature-item">🌈 16种人格可能</div>
-                    <div class="feature-item">⏱️ 30秒解锁偏好</div>
+                    <div class="feature-item">🌈 7种人格可能</div>
+                    <div class="feature-item">⏱️ 60秒解锁偏好</div>
                 </div>
                 <div style="font-size:0.95rem; color:#8f6946; margin:1rem 0;">
                     人设取向 · 风格取向 · 氪金取向 · 结局取向
@@ -477,7 +477,7 @@
         ], dimension: 1, weight: { Fun: 2, Lyric: 0, Neutral: 1 } },
         
         // 氪金取向 4题
-        { text: "如果一部剧预告片只有30秒，什么会让你立刻氪金？", options: [
+        { text: "如果一部剧的预告只有30秒，什么会让你立刻氪金？", options: [
             { label: "🎙️ 主役老师一句台词直接封神", value: "Voice" },
             { label: "🎛️ 音效+配乐震撼得像电影", value: "Post" },
             { label: "🏆 两者都顶级才会买", value: "Neutral" }
@@ -509,7 +509,7 @@
             { label: "🖤 只认BE，破碎美学才是真", value: "BE" },
             { label: "🎭 爽听两个结局", value: "Neutral" }
         ], dimension: 3, weight: { HE: 2, BE: 0, Neutral: 1 } },
-        { text: "听到“此去经年，再无归期”，你的第一反应？", options: [
+        { text: "听到主角说“我们，分开一段时间吧”，你的第一反应？", options: [
             { label: "💔 不要啊！快给我改写HE", value: "HE" },
             { label: "✨ 太绝了，BE的后劲绝美", value: "BE" },
             { label: "🍂 只要故事流畅，虐也接受", value: "Neutral" }
@@ -565,7 +565,7 @@
             },
             nextQuestion() {
                 if (this.answers[this.currentIndex] === null) {
-                    alert("请选择一个选项继续哦～ 🎧 让耳朵做主");
+                    alert("请选择一个选项继续哦～🎧 ");
                     return;
                 }
                 if (this.currentIndex < totalQ - 1) {
@@ -579,7 +579,7 @@
             },
             submitTest() {
                 if (this.answers.some(a => a === null)) {
-                    alert("还差几道题～ 完成16题才能解锁你的广播剧人格！🎙️");
+                    alert("还差几道题～完成16题才能解锁你的广播剧人格！🎙️");
                     return;
                 }
                 let dimScores = {0:0, 1:0, 2:0, 3:0};
@@ -634,10 +634,10 @@
                 let descMap = `你的听剧DNA: ${topicText}，${styleText}，${buyText}，${endText}。`;
                 if (short === "野性甜心") descMap += "外表甜妹内心狂野，喜欢张力十足的沙雕甜饼，配音老师是你的神，必须HE！";
                 else if (short === "纯情诗人") descMap += "文艺纯爱战士，注重氛围与后期，悲剧美学让你上瘾，小众品味艺术家。";
-                else if (short === "野性独狼") descMap += "偏爱野性题材+文艺抒情，配音控且沉迷BE后劲，孤独而高级的听剧品味。";
-                else if (short === "青涩糖豆") descMap += "校园纯爱爱好者，后期质感和HE是你的安全区，笑声治愈一切。";
-                else if (short === "野性浪漫") descMap += "野性沙雕混合后期BE，你的喜好独特又迷人，不走寻常路。";
-                else if (short === "纯爱战士") descMap += "清纯文艺+配音HE，极致浪漫主义者，声音至上圆满结局。";
+                else if (short === "野性独狼") descMap += "偏爱野性张力+文艺抒情题材，配音控且沉迷BE后劲，孤独而高级的听剧品味。";
+                else if (short === "青涩糖豆") descMap += "校园纯爱守护者，后期质感和HE是你的安全区，对一切悲伤情绪过敏，笑声治愈一切。";
+                else if (short === "野性浪漫") descMap += "情感蹦极爱好者，广播剧界最严厉的母亲，信奉玻璃渣里出名品，你的喜好独特又迷人，不走寻常路。";
+                else if (short === "纯爱战士") descMap += "配音老师的兵，极致浪漫主义者，声音至上，圆满结局yyds。";
                 else descMap += "你兼容多种风格，是广播剧界的鉴赏大师，每种类型都能get到魅力。";
                 this.resultDescription = descMap;
                 
