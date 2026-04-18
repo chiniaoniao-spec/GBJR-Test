@@ -12,37 +12,38 @@
         }
 
         body {
-            background: linear-gradient(145deg, #f9f3e6 0%, #f0e7da 100%);
+            background: linear-gradient(145deg, #f8f0fc 0%, #f3e5f5 100%);
             font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-            color: #2c2418;
+            color: #3e2a3e;
             padding: 2rem 1.5rem;
         }
 
-        /* 主容器 */
+        /* 主容器 - 粉白简约 */
         .container {
             max-width: 850px;
             margin: 0 auto;
-            background: rgba(255, 255, 245, 0.92);
+            background: rgba(255, 250, 255, 0.94);
             backdrop-filter: blur(2px);
-            border-radius: 3rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 35px rgba(156, 96, 156, 0.08), 0 6px 12px rgba(0, 0, 0, 0.03);
             overflow: hidden;
             padding: 2rem 2rem 2.5rem;
             transition: all 0.2s ease;
+            border: 1px solid #f5e6fa;
         }
 
         /* 头部 */
         .hero {
             text-align: center;
             margin-bottom: 2rem;
-            border-bottom: 2px dashed #e7cfb5;
-            padding-bottom: 1.5rem;
+            border-bottom: 2px dashed #eeddf5;
+            padding-bottom: 1.2rem;
         }
 
         .hero h1 {
             font-size: 2.6rem;
             letter-spacing: 2px;
-            background: linear-gradient(135deg, #b45f2b, #e09d5e);
+            background: linear-gradient(135deg, #b86fb8, #da8acf);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
@@ -51,9 +52,9 @@
         }
 
         .hero .sub {
-            font-size: 0.95rem;
-            color: #9b7b5c;
-            background: #fff3e6;
+            font-size: 0.9rem;
+            color: #b281b0;
+            background: #faf0fe;
             display: inline-block;
             padding: 0.3rem 1rem;
             border-radius: 40px;
@@ -64,14 +65,14 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1rem;
-            margin: 1rem 0 0.5rem;
+            gap: 0.8rem;
+            margin: 1rem 0 0.2rem;
             font-size: 0.75rem;
-            color: #aa7a4a;
+            color: #b085ae;
             font-weight: 500;
         }
         .dimension-badge span {
-            background: #f7ecdf;
+            background: #f7edfc;
             padding: 0.2rem 0.8rem;
             border-radius: 30px;
         }
@@ -79,71 +80,72 @@
         /* 开始页面样式 */
         .start-screen {
             text-align: center;
-            padding: 1rem 0.5rem;
+            padding: 0.8rem 0.5rem;
         }
         .start-card {
-            background: #fffbf4;
-            border-radius: 2.5rem;
+            background: #fffbfe;
+            border-radius: 2rem;
             padding: 2rem 1.5rem;
-            margin: 1rem 0;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            margin: 0.5rem 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #f3e4fa;
         }
         .feature-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1.2rem;
+            gap: 1rem;
             margin: 2rem 0;
         }
         .feature-item {
-            background: #f7ede2;
+            background: #f7edfc;
             border-radius: 2rem;
-            padding: 0.8rem 1.2rem;
+            padding: 0.7rem 1.2rem;
             font-weight: 600;
-            color: #b45a2e;
-            font-size: 1rem;
+            color: #ac6fac;
+            font-size: 0.95rem;
         }
         .big-start-btn {
-            background: #d9985b;
+            background: #d9a7d9;
             border: none;
-            padding: 1rem 2rem;
-            font-size: 1.3rem;
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
             font-weight: bold;
             border-radius: 3rem;
             color: white;
             cursor: pointer;
-            margin-top: 1rem;
+            margin-top: 0.8rem;
             transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
         .big-start-btn:hover {
-            background: #c28248;
+            background: #c88ec8;
             transform: scale(0.97);
         }
 
         /* 进度条 */
         .progress-area {
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
         }
 
         .progress-info {
             display: flex;
             justify-content: space-between;
             font-size: 0.85rem;
-            color: #b27a48;
+            color: #b87db6;
             margin-bottom: 0.5rem;
             font-weight: 500;
         }
 
         .progress-bar-bg {
-            background-color: #eedbcb;
+            background-color: #f1e4f7;
             border-radius: 40px;
-            height: 10px;
+            height: 8px;
             overflow: hidden;
         }
 
         .progress-fill {
-            background: #e0a46b;
+            background: #da8ad8;
             width: 0%;
             height: 100%;
             border-radius: 40px;
@@ -152,60 +154,59 @@
 
         /* 卡片 & 问题区域 */
         .question-card {
-            background: #ffffffdd;
-            backdrop-filter: blur(4px);
+            background: #fffdfe;
             border-radius: 2rem;
-            padding: 1.8rem 1.8rem 2rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
-            border: 1px solid #fff3e6;
-            margin-bottom: 1.8rem;
+            padding: 1.6rem 1.6rem 1.8rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f8edfe;
+            margin-bottom: 1.5rem;
         }
 
         .q-text {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 600;
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.5rem;
             line-height: 1.3;
-            color: #442f1a;
-            border-left: 5px solid #e0a46b;
+            color: #543b54;
+            border-left: 5px solid #da8ad8;
             padding-left: 1rem;
         }
 
         .options {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 1rem;
         }
 
         .option-item {
-            background: #fefaf5;
+            background: #fefafd;
             border-radius: 2rem;
-            padding: 0.8rem 1.2rem;
+            padding: 0.7rem 1.2rem;
             display: flex;
             align-items: center;
             gap: 1rem;
             cursor: pointer;
             transition: all 0.2s;
-            border: 1px solid #f0e0d0;
+            border: 1px solid #f3e2fa;
         }
 
         .option-item:hover {
-            background: #fff3e9;
-            border-color: #e0a46b;
+            background: #fdf5ff;
+            border-color: #da8ad8;
             transform: translateX(5px);
         }
 
         .option-radio {
-            accent-color: #d98841;
-            width: 1.2rem;
-            height: 1.2rem;
+            accent-color: #d479d4;
+            width: 1.1rem;
+            height: 1.1rem;
             cursor: pointer;
         }
 
         .option-label {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 500;
-            color: #382a1c;
+            color: #4d374d;
             cursor: pointer;
             flex: 1;
         }
@@ -215,80 +216,74 @@
             display: flex;
             justify-content: space-between;
             gap: 1rem;
-            margin-top: 1rem;
+            margin-top: 0.8rem;
         }
 
         button {
-            background: #e9daca;
+            background: #f2e6f7;
             border: none;
-            padding: 0.8rem 1.6rem;
+            padding: 0.7rem 1.5rem;
             border-radius: 3rem;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            color: #4f371f;
+            color: #624862;
             cursor: pointer;
             transition: 0.2s;
             font-family: inherit;
         }
 
         button.primary {
-            background: #d9985b;
+            background: #da8ad8;
             color: white;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
         }
 
         button.primary:hover {
-            background: #c28248;
+            background: #cb78c9;
             transform: scale(0.97);
         }
 
         button:hover:not(.primary) {
-            background: #dac2ab;
+            background: #e6d3f0;
         }
 
-        /* 结果区域 */
+        /* 结果区域 简约粉紫 */
         .result-container {
-            background: #fffaf2;
+            background: #fffcfd;
             border-radius: 2rem;
-            padding: 1.8rem;
-            margin-top: 1.5rem;
+            padding: 1.6rem;
+            margin-top: 1rem;
             text-align: center;
-            border: 1px solid #f0dfce;
+            border: 1px solid #f8e9fe;
         }
 
         .personality-title {
-            background: #e2cbb0;
+            background: #f4e5fb;
             display: inline-block;
             padding: 0.4rem 1.5rem;
             border-radius: 40px;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: 800;
-            color: #3d2a17;
+            color: #9a559a;
             letter-spacing: 2px;
-            margin-bottom: 0.8rem;
-        }
-
-        .result-type {
-            font-size: 1.4rem;
-            font-weight: 600;
-            background: linear-gradient(120deg, #a5632e, #e2a16a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            margin: 0.5rem 0;
+            margin-bottom: 1rem;
         }
 
         .result-desc {
             margin: 1rem 0;
             font-size: 1rem;
             line-height: 1.5;
-            color: #594d3b;
+            color: #5e455e;
+            font-weight: 500;
+            background: #fef7ff;
+            padding: 0.8rem;
+            border-radius: 1.5rem;
         }
 
         .result-dimension {
-            background: #f2e7db;
+            background: #fdf7ff;
             border-radius: 1.5rem;
-            padding: 1rem;
+            padding: 0.9rem;
             margin: 1rem 0;
             text-align: left;
         }
@@ -296,33 +291,66 @@
         .dimension-item {
             display: flex;
             justify-content: space-between;
-            padding: 0.6rem 0;
-            border-bottom: 1px dashed #ddcdba;
-            font-size: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eeddf5;
+            font-size: 0.95rem;
         }
 
         .dimension-label {
             font-weight: 600;
-            color: #7b562e;
+            color: #9b6e9b;
         }
         .tag {
             font-weight: 700;
-            color: #bb7a45;
+            color: #cf86c4;
         }
 
-        .reset-btn {
-            margin-top: 1.2rem;
-            background: #ecdbba;
-            color: #624e34;
-            width: 100%;
+        /* 双按钮并排 */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 0.8rem 0 0;
+        }
+        .share-btn {
+            background: #f2e3f8;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
             font-weight: 600;
+            color: #8f558f;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex: 1;
+            justify-content: center;
+        }
+        .reset-btn {
+            background: #f0e2f7;
+            color: #7e537e;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+        .share-btn:hover, .reset-btn:hover {
+            background: #e8d4f2;
+            transform: translateY(-2px);
         }
 
         footer {
             text-align: center;
             font-size: 0.7rem;
             margin-top: 2rem;
-            color: #b7956e;
+            color: #cba6cb;
         }
 
         @media (max-width: 550px) {
@@ -339,9 +367,13 @@
                 font-size: 2rem;
             }
             .personality-title {
-                font-size: 1.3rem;
+                font-size: 1.4rem;
             }
             .feature-item {
+                font-size: 0.8rem;
+            }
+            .share-btn, .reset-btn {
+                padding: 0.5rem 1rem;
                 font-size: 0.85rem;
             }
         }
@@ -365,14 +397,14 @@
         <!-- 开始页面 -->
         <div v-if="showStart" class="start-screen">
             <div class="start-card">
-                <div style="font-size:1.4rem; font-weight:600; margin-bottom:1rem;">🎙️ 测出你的听剧DNA 🎙️</div>
+                <div style="font-size:1.3rem; font-weight:600; margin-bottom:0.8rem; color:#b16fb1;">🎙️ 测出你的听剧DNA 🎙️</div>
                 <div class="feature-grid">
                     <div class="feature-item">📋 16道趣味题</div>
                     <div class="feature-item">🎭 四个核心维度</div>
                     <div class="feature-item">🌈 7种人格可能</div>
                     <div class="feature-item">⏱️ 60秒解锁偏好</div>
                 </div>
-                <div style="font-size:0.95rem; color:#8f6946; margin:1rem 0;">
+                <div style="font-size:0.9rem; color:#b687b6; margin:0.8rem 0;">
                     人设取向 · 风格取向 · 氪金取向 · 结局取向
                 </div>
                 <button class="big-start-btn" @click="startTest">✨ 开始测试 ✨</button>
@@ -404,21 +436,24 @@
             </div>
         </template>
 
-        <!-- 结果区域（不显示选项，只显示结果值） -->
+        <!-- 结果区域：简化总结，只显示人格短名 + 最终总结句 -->
         <div v-else class="result-container">
             <div class="personality-title">{{ personalityShortName }}</div>
-            <div class="result-type">{{ resultTypeName }}</div>
-            <div class="result-desc">{{ resultDescription }}</div>
+            <div class="result-desc">{{ finalSummary }}</div>
             <div class="result-dimension">
                 <div class="dimension-item"><span class="dimension-label">👥 人设取向</span><span class="tag">{{ dimensionScores.topic }}</span></div>
                 <div class="dimension-item"><span class="dimension-label">🎭 风格取向</span><span class="tag">{{ dimensionScores.style }}</span></div>
                 <div class="dimension-item"><span class="dimension-label">💰 氪金取向</span><span class="tag">{{ dimensionScores.buy }}</span></div>
                 <div class="dimension-item"><span class="dimension-label">🎬 结局取向</span><span class="tag">{{ dimensionScores.end }}</span></div>
             </div>
-            <div style="font-size:0.85rem; background:#f7efe5; border-radius:2rem; padding:12px; margin-top:12px;">
+            <div style="font-size:0.85rem; background:#fdf5ff; border-radius:1.8rem; padding:12px; margin-top:10px;">
                 💡 {{ resultAdvice }}
             </div>
-            <button class="reset-btn" @click="resetToStart">🔄 重新测试</button>
+            <!-- 分享和重测按钮并排 -->
+            <div class="action-buttons">
+                <button class="share-btn" @click="shareResult">📸 分享结果</button>
+                <button class="reset-btn" @click="resetToStart">🔄 重新测试</button>
+            </div>
         </div>
     </div>
     <footer>弥兔文化致敬作品，仅供娱乐</footer>
@@ -426,11 +461,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
 <script>
-    // 全新趣味题库 - 四个维度各4题，生动场景
-    // 维度0: 人设取向（大胆野性 / 清纯青涩）
-    // 维度1: 风格取向（沙雕轻松 / 文艺抒情）
-    // 维度2: 氪金取向（配音至上 / 后期至上）
-    // 维度3: 结局取向（HE / BE）
+    // 趣味题库 - 四个维度各4题
     const QUESTIONS = [
         // 人设取向 4题
         { text: "深夜打开广播剧，哪种开场最让你心跳加速？", options: [
@@ -530,9 +561,8 @@
             answers: Array(totalQ).fill(null),
             currentIndex: 0,
             isFinished: false,
-            resultTypeName: '',
             personalityShortName: '',
-            resultDescription: '',
+            finalSummary: '',
             dimensionScores: {
                 topic: '',
                 style: '',
@@ -601,45 +631,45 @@
                     }
                     dimScores[dim] += score;
                 }
-                // 维度文字（纯中文结果）
-                let topicText = dimScores[0] > 0 ? "大胆野性" : (dimScores[0] < 0 ? "清纯青涩" : "双面魅力·野性与青涩交织");
-                let styleText = dimScores[1] > 0 ? "沙雕轻松·快乐喷泉" : (dimScores[1] < 0 ? "文艺抒情·氛围美学" : "沙雕文艺两相宜");
-                let buyText = dimScores[2] > 0 ? "配音至上·声控本命" : (dimScores[2] < 0 ? "后期至上·沉浸玩家" : "配音后期双厨狂喜");
-                let endText = dimScores[3] > 0 ? "HE战士·甜饼守护者" : (dimScores[3] < 0 ? "BE美学信徒·意难平专家" : "结局杂食家·逻辑至上");
+                // 简化维度文字
+                let topicText = dimScores[0] > 0 ? "大胆野性" : (dimScores[0] < 0 ? "清纯青涩" : "野性/青涩双修");
+                let styleText = dimScores[1] > 0 ? "沙雕轻松" : (dimScores[1] < 0 ? "文艺抒情" : "沙雕/文艺平衡");
+                let buyText = dimScores[2] > 0 ? "配音至上" : (dimScores[2] < 0 ? "后期至上" : "配音/后期双厨");
+                let endText = dimScores[3] > 0 ? "HE战士" : (dimScores[3] < 0 ? "BE信徒" : "结局杂食家");
                 
                 this.dimensionScores = { topic: topicText, style: styleText, buy: buyText, end: endText };
                 
                 // 人格短名 (不超过6字)
                 let short = "";
-                let fullType = "";
                 if (dimScores[0] > 0 && dimScores[1] > 0 && dimScores[2] > 0 && dimScores[3] > 0) {
-                    short = "野性甜心"; fullType = "野性·沙雕·配音·HE战士";
+                    short = "野性甜心";
                 } else if (dimScores[0] < 0 && dimScores[1] < 0 && dimScores[2] < 0 && dimScores[3] < 0) {
-                    short = "纯情诗人"; fullType = "清纯·文艺·后期·BE信徒";
+                    short = "纯情诗人";
                 } else if (dimScores[0] > 0 && dimScores[1] < 0 && dimScores[2] > 0 && dimScores[3] < 0) {
-                    short = "野性独狼"; fullType = "野性·文艺·配音·BE美学";
+                    short = "野性独狼";
                 } else if (dimScores[0] < 0 && dimScores[1] > 0 && dimScores[2] < 0 && dimScores[3] > 0) {
-                    short = "青涩糖豆"; fullType = "清纯·沙雕·后期·HE甜饼";
+                    short = "青涩糖豆";
                 } else if (dimScores[0] > 0 && dimScores[1] > 0 && dimScores[2] < 0 && dimScores[3] < 0) {
-                    short = "野性浪漫"; fullType = "野性·沙雕·后期·BE浪漫";
+                    short = "野性浪漫";
                 } else if (dimScores[0] < 0 && dimScores[1] < 0 && dimScores[2] > 0 && dimScores[3] > 0) {
-                    short = "纯爱战士"; fullType = "清纯·文艺·配音·HE战士";
+                    short = "纯爱战士";
                 } else {
-                    short = "追光者"; fullType = "多元融合听剧人";
+                    short = "追光者";
                 }
                 if (dimScores[0] === 0 && dimScores[1] === 0 && dimScores[2] === 0 && dimScores[3] === 0) short = "六边形战士";
                 this.personalityShortName = short;
-                this.resultTypeName = fullType + " · GBJR";
                 
-                let descMap = `你的听剧DNA: ${topicText}，${styleText}，${buyText}，${endText}。`;
-                if (short === "野性甜心") descMap += "外表甜妹内心狂野，喜欢张力十足的沙雕甜饼，配音老师是你的神，必须HE！";
-                else if (short === "纯情诗人") descMap += "文艺纯爱战士，注重氛围与后期，悲剧美学让你上瘾，小众品味艺术家。";
-                else if (short === "野性独狼") descMap += "偏爱野性张力+文艺抒情题材，配音控且沉迷BE后劲，孤独而高级的听剧品味。";
-                else if (short === "青涩糖豆") descMap += "校园纯爱守护者，后期质感和HE是你的安全区，对一切悲伤情绪过敏，笑声治愈一切。";
-                else if (short === "野性浪漫") descMap += "情感蹦极爱好者，广播剧界最严厉的母亲，信奉玻璃渣里出名品，你的喜好独特又迷人，不走寻常路。";
-                else if (short === "纯爱战士") descMap += "配音老师的兵，极致浪漫主义者，声音至上，圆满结局yyds。";
-                else descMap += "你兼容多种风格，是广播剧界的鉴赏大师，每种类型都能get到魅力。";
-                this.resultDescription = descMap;
+                // 最终总结句（根据人格给出不同风格的总结，但统一为一句赞赏）
+                let summary = "";
+                if (short === "野性甜心") summary = "你兼容野性与甜美，在张力与笑声中寻找圆满，是广播剧界甜飒双修的魅力鉴赏家。";
+                else if (short === "纯情诗人") summary = "你沉溺文艺与悲情，用细腻听觉捕捉每一寸氛围，是声音世界里孤独而高贵的诗人。";
+                else if (short === "野性独狼") summary = "你热爱野性张力与BE美学，配音控且沉迷故事后劲，品味独特而高级的听剧独行侠。";
+                else if (short === "青涩糖豆") summary = "你守护纯真与快乐，后期质感和HE是你的安全区，笑声治愈一切的元气糖豆。";
+                else if (short === "野性浪漫") summary = "你敢于在玻璃渣中找糖，广播剧后期界最严厉的母亲，不走寻常路的情感冒险家。";
+                else if (short === "纯爱战士") summary = "你为配音狂，声音至上主义，圆满结局满足你极致的浪漫主义，纯爱领域的终极战神。";
+                else summary = "你兼容多种风格，是广播剧界的鉴赏大师，每种类型都能get到魅力。";
+                
+                this.finalSummary = summary;
                 
                 let advicePart = "";
                 if (dimScores[2] > 0) advicePart = "💰 氪金优先追配音阵容，本命CV值得all in！";
@@ -652,14 +682,16 @@
                 
                 this.isFinished = true;
             },
+            shareResult() {
+                alert("📸 请使用手机截图或长按保存本页面，分享给朋友你的专属GBJR人格吧！");
+            },
             resetToStart() {
                 this.showStart = true;
                 this.isFinished = false;
                 this.answers = Array(totalQ).fill(null);
                 this.currentIndex = 0;
-                this.resultTypeName = '';
                 this.personalityShortName = '';
-                this.resultDescription = '';
+                this.finalSummary = '';
                 this.dimensionScores = { topic: '', style: '', buy: '', end: '' };
                 this.resultAdvice = '';
             }
